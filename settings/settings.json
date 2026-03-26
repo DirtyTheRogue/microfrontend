@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find /c/Users/charl/Downloads/pixelarena-checkpoint6 -type f -name *eventBus* -o -name *event*bus*)"
+    ]
+  }
+}

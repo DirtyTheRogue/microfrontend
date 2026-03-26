@@ -6,11 +6,14 @@ function Cart() {
   const [items, setItems] = useState([]);
 
   useEffect(() => {
-    // TODO 1: s'abonner aux ajouts au panier et mettre a jour le state items
+    const unsubscribe = eventBus.on('cart:add', (product) => {
+      setItems(prev => [...prev, { ...product, cartId: Date.now() + Math.random() }]);
+    });
+    return unsubscribe;
   }, []);
 
   useEffect(() => {
-    // TODO 2: emettre un evenement quand le panier change
+    eventBus.emit('cart:updated', { itemCount: items.length, total });
   }, [items]);
 
   const handleRemove = (cartId) => {
